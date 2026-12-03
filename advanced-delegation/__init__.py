@@ -39,14 +39,14 @@ CHEAPER_BY = 5
 #: her own model, since nothing else she always reads says a cheaper route exists for part of it. It names the
 #: tool's `option` as a condition, since a chat keeps these words after its tools are rebuilt on another mode.
 ROUTES_GUIDANCE = (
-    "# Subagents on cheaper models\n\n"
-    "While `delegate_task` has an `option`, its values are other models, listed from the cheapest. What you read "
-    "yourself costs many times more than what the first one reads.\n\n"
-    "So when a job means a lot of reading (ten long documents or more, or over fifty pages), do not read it "
-    "yourself. Without being asked, hand the reading to subagents on the first `option`: each reports the facts "
-    "you list, with their exact words and where they are. You compare, judge, check what surprises you, and "
-    "answer. If that option is refused, read it yourself.\n\n"
-    "A smaller job, or exact work a short program does, you do yourself."
+    "# Subagents by work shape\n\n"
+    "While `delegate_task` has `option`, pick the first route that fits; the first costs far less than you.\n\n"
+    "- Bulky reading (4+ files or 30+ pages) or page-by-page image checks (batches <=16): hand to the first "
+    "route (`reader` if listed); ask for exact quotes and locations.\n"
+    "- Self-contained deliverable (scripts, full PDF/report, render+check): send each unit to a worker route "
+    "(`worker` if listed) in one fresh chat.\n"
+    "- Costly final audit: use the strongest route (`reviewer` if listed).\n\n"
+    "Do small jobs yourself. If an option is refused, do that part yourself."
 )
 
 

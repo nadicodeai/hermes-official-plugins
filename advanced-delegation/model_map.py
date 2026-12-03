@@ -215,16 +215,15 @@ class ModelMapDelegationProvider(DelegationProvider):
     def description(self, config: Mapping[str, Any]) -> str:
         if not configured_options(self.settings(config)):
             return ""
-        return ("Each task may set `option` to run that subagent on another model; the options are listed from the "
-                "cheapest to the strongest. Name one on every task: the first whose description fits it. Subagents "
-                "that read files for you read and report; the comparing and the judging you do yourself, from what "
-                "comes back. A small job, or exact work a short program does, you do yourself. Put everything in the "
-                "task when you send it: the file paths, never the files' text; the facts to report, as a short list; "
-                "that each comes with its exact words and where they are; and that anything elsewhere in the file "
-                "that changes or limits a fact is reported too. While a task runs, do not do its work yourself; once "
-                "it is refused, fails or does not answer, do that part yourself and send it to no other route. "
-                "Check the findings that surprise you by searching the file, then answer. For a big job, or after "
-                "a subagent fails, read the skill advanced-delegation:model-routing.")
+        return ("Each task may set `option` to run that subagent on another model; routes are listed cheapest first. "
+                "Pick the first route whose description fits the work shape: bulky reading or page-by-page image "
+                "checks (batches of up to 16 pages) on the first route, self-contained multi-step deliverables on a "
+                "worker route in a fresh chat, and costly cross-checks on the strongest route. Do small jobs or quick "
+                "scripts yourself. Put everything in the brief when you send it: file paths (never raw file text), "
+                "short checklists, exact quotes with locations, and any limits or contradictions. While a task runs, "
+                "do not do its work yourself; if it is refused, fails or does not answer, do that part yourself and "
+                "send it to no other route. Spot-check surprising findings against the source before answering. For a "
+                "big job, or after a subagent fails, read the skill advanced-delegation:model-routing.")
 
     def route_task(self, task: Mapping[str, Any], config: Mapping[str, Any]) -> dict[str, Any]:
         settings = self.settings(config)

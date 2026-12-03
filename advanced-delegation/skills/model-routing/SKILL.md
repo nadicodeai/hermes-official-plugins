@@ -19,18 +19,21 @@ no tools; it uses `delegate_task` with the routes set up for you in Model routes
 
 ## When to Use
 
-- A lot of reading (ten long documents or more, or over fifty pages: contracts, tenders,
-  reports, long threads), while the cheapest route reads for much less than your own model: the
-  reading goes to subagents there, so the documents never enter your own chat, where you would
-  pay for them at your own price on every later step.
-- 3+ independent parts: several files or areas, bulk repetitive edits, parallel research, or an
-  implement -> test -> fix loop with mechanical parts.
+- **Bulky reading** (4+ long documents or 30+ pages: contracts, tenders, technical manuals, reports)
+  or **page-by-page visual QA** of rendered images (batches of up to 16 full-resolution pages; never
+  squeeze many pages into tiny contact sheets): hand to the cheapest reading route (`reader` when
+  listed), so bulky pages never bloat your own context at your model's price.
+- **Self-contained multi-step deliverables** (scripts, data pipelines, building a full PDF/dossier,
+  rendering and checking pages): send each independent unit to a worker route (`worker` when listed)
+  in a fresh chat, keeping your main chat light for orchestration and final review.
+- **High-stakes final audits** where a mistake is costly: send the independent cross-check to the
+  strongest route (`reviewer` when listed).
 - Any `delegate_task` call while Model routes mode is active, and any failed subagent task.
 
-Don't use for: a small job (a few short files, one lookup), exact work on numbers or tables that
-a short program does (write the program yourself), tightly coupled changes, or work that needs
-the person's back-and-forth. A subagent starts blank and you pay to brief it and to read its
-answer, so a split pays only when the part is big enough.
+Don't use for: a small job (1-3 short files, one lookup), exact work on numbers or tables that a
+short program does quickly (write and run the program yourself), tightly coupled changes, or work
+that needs the person's back-and-forth. A subagent starts blank and you pay to brief it and read its
+answer, so a split pays only when the unit is big enough.
 
 ## Prerequisites
 
